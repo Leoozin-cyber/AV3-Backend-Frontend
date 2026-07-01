@@ -1,0 +1,670 @@
+/* =========================
+   CONFIGURACOES GERAIS
+========================= */
+
+:root {
+  --cor-fundo: #f6f3ee;
+  --cor-painel: #fffdf8;
+  --cor-linha: #e7dfd4;
+
+  --cor-texto: #241f1b;
+  --cor-texto-fraco: #766d63;
+
+  --cor-principal: #b9312b;
+  --cor-principal-escura: #8d211e;
+
+  --cor-verde: #2f7d4f;
+  --cor-amarela: #d99922;
+
+  --sombra: 0 14px 40px rgba(36, 31, 27, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 260px 1fr;
+
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* =========================
+   MENU LATERAL
+========================= */
+
+.sidebar {
+  background: #241f1b;
+  color: #fffdf8;
+
+  padding: 22px 16px;
+  min-height: 100vh;
+
+  position: sticky;
+  top: 0;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  padding: 4px 6px 24px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+  background: var(--cor-principal);
+
+  font-weight: 900;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand span {
+  color: #d5c9bb;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav button {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #efe7dc;
+
+  padding: 12px 10px;
+
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: #3b322b;
+  color: #ffffff;
+}
+
+.nav-icon {
+  width: 24px;
+  text-align: center;
+}
+
+/* =========================
+   AREA PRINCIPAL
+========================= */
+
+.app {
+  min-width: 0;
+  padding: 26px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+
+  color: var(--cor-principal);
+
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================
+   BOTOES
+========================= */
+
+.primary-btn,
+.ghost-btn,
+.icon-btn {
+  min-height: 42px;
+
+  border: 0;
+  border-radius: 8px;
+
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.primary-btn {
+  background: var(--cor-principal);
+  color: #ffffff;
+
+  padding: 0 16px;
+}
+
+.primary-btn:hover {
+  background: var(--cor-principal-escura);
+}
+
+.ghost-btn {
+  background: #f3ece2;
+  color: var(--cor-texto);
+
+  padding: 0 14px;
+}
+
+.icon-btn {
+  width: 42px;
+
+  background: var(--cor-painel);
+
+  box-shadow: inset 0 0 0 1px var(--cor-linha);
+  font-size: 20px;
+}
+
+/* =========================
+   TELAS
+========================= */
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* =========================
+   CARDS DE METRICAS
+========================= */
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.metric,
+.panel {
+  background: var(--cor-painel);
+
+  border: 1px solid var(--cor-linha);
+  border-radius: 8px;
+
+  box-shadow: var(--sombra);
+}
+
+.metric {
+  min-height: 106px;
+  padding: 18px;
+}
+
+.metric span {
+  color: var(--cor-texto-fraco);
+  font-size: 13px;
+}
+
+.metric strong {
+  display: block;
+
+  margin-top: 12px;
+
+  font-size: 27px;
+}
+
+/* =========================
+   PAINEIS E LAYOUTS
+========================= */
+
+.workspace {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.lower {
+  margin-top: 18px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+  height: fit-content;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+.panel-header span {
+  color: var(--cor-texto-fraco);
+  font-size: 13px;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+
+  color: var(--cor-texto-fraco);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--cor-texto);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+
+  border: 1px solid var(--cor-linha);
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: var(--cor-texto);
+
+  padding: 11px 12px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 3px rgba(185, 49, 43, 0.12);
+}
+
+.search {
+  max-width: 260px;
+}
+
+/* =========================
+   TABELAS
+========================= */
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 540px;
+
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 10px;
+
+  border-bottom: 1px solid var(--cor-linha);
+
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--cor-texto-fraco);
+
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* =========================
+   FILTROS DO CARDAPIO
+========================= */
+
+.segmented {
+  display: flex;
+  gap: 4px;
+
+  background: #f3ece2;
+
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.segmented button {
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: var(--cor-texto-fraco);
+
+  padding: 8px 10px;
+
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.segmented button.active {
+  background: #ffffff;
+  color: var(--cor-texto);
+
+  box-shadow: 0 2px 8px rgba(36, 31, 27, 0.08);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.product-card,
+.order-card,
+.person-card,
+.stock-item {
+  border: 1px solid var(--cor-linha);
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  padding: 14px;
+}
+
+.product-card strong,
+.order-card strong,
+.person-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.muted {
+  color: var(--cor-texto-fraco);
+  font-size: 13px;
+}
+
+.price {
+  color: var(--cor-principal);
+  font-weight: 900;
+}
+
+/* =========================
+   PEDIDOS
+========================= */
+
+.order-board {
+  display: grid;
+  gap: 12px;
+}
+
+.order-card {
+  display: grid;
+  gap: 10px;
+}
+
+.order-top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.order-actions button {
+  min-height: 34px;
+
+  border: 1px solid var(--cor-linha);
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  padding: 0 10px;
+
+  cursor: pointer;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 26px;
+
+  border-radius: 999px;
+
+  background: #f3ece2;
+  color: var(--cor-texto);
+
+  padding: 0 8px;
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.badge.green {
+  background: #dff1e7;
+  color: var(--cor-verde);
+}
+
+.badge.red {
+  background: #f8dddd;
+  color: var(--cor-principal);
+}
+
+.badge.yellow {
+  background: #fff2d6;
+  color: #8b5e00;
+}
+
+/* =========================
+   ESTOQUE E PESSOAS
+========================= */
+
+.stock-list,
+.people-list {
+  display: grid;
+  gap: 10px;
+}
+
+.stock-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* =========================
+   MENSAGENS
+========================= */
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+
+  background: #241f1b;
+  color: #ffffff;
+
+  padding: 12px 14px;
+
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+
+  transition: 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.empty {
+  color: var(--cor-texto-fraco);
+
+  padding: 18px;
+
+  border: 1px dashed var(--cor-linha);
+  border-radius: 8px;
+
+  background: #fffaf3;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 980px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    min-height: auto;
+  }
+
+  .nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .metrics,
+  .two-columns,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .app {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .topbar-actions {
+    justify-content: space-between;
+  }
+
+  .nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .segmented {
+    width: 100%;
+    overflow: auto;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sistema Pizzaria</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" aria-label="Menu principal">
+      <div class="brand">
+        <div class="brand-mark">PZ</div>
+
+        <div>
+          <strong>Pizzaria</strong>
+          <span>Gestao operacional</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+    </aside>
+
+    <!-- AREA PRINCIPAL -->
+    <main class="app">
+      <!-- CABECALHO -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="section-eyebrow">Painel</p>
+          <h1 id="section-title">Visao Geral</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button
+            class="icon-btn"
+            id="seed-btn"
+            type="button"
+            title="Carregar dados de exemplo"
+          >
+            ↻
+          </button>
+
+          <button class="primary-btn" id="new-order-btn" type="button">
+            + Novo pedido
+          </button>
+        </div>
+      </header>
+
+      <!-- TELA: PAINEL -->
+      <section class="dashboard view active" id="view-dashboard">
+        <div class="metrics">
+          <article class="metric">
+            <span>Pedidos hoje</span>
+            <strong id="metric-orders">0</strong>
+          </article>
+
+          <article class="metric">
+            <span>Faturamento</span>
+            <strong id="metric-revenue">R$ 0,00</strong>
+          </article>
+
+          <article class="metric">
+            <span>Caixa</span>
+            <strong id="metric-cash">Fechado</strong>
+          </article>
+
+          <article class="metric">
+            <span>Entregas ativas</span>
+            <strong id="metric-deliveries">0</strong>
+          </article>
+        </div>
+
+        <div class="workspace two-columns">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Fila de pedidos</h2>
+              <span id="queue-count">0 em andamento</span>
+            </div>
+
+            <div class="order-board" id="dashboard-orders"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Alertas de estoque</h2>
+              <span>Ingredientes</span>
+            </div>
+
+            <div class="stock-list" id="stock-alerts"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TELA: CLIENTES -->
+      <section class="view" id="view-clientes">
+        <div class="workspace split">
+          <form class="panel form-grid" id="client-form">
+            <div class="panel-header wide">
+              <h2>Cadastro de cliente</h2>
+            </div>
+
+            <label>
+              Telefone
+              <input
+                name="telefone"
+                required
+                placeholder="(71) 99999-0000"
+              />
+            </label>
+
+            <label>
+              Nome
+              <input
+                name="nome"
+                required
+                placeholder="Nome completo"
+              />
+            </label>
+
+            <label>
+              Logradouro
+              <input
+                name="logradouro"
+                required
+                placeholder="Rua, avenida..."
+              />
+            </label>
+
+            <label>
+              Bairro
+              <input
+                name="bairro"
+                required
+                placeholder="Rio Vermelho"
+              />
+            </label>
+
+            <label>
+              Numero
+              <input
+                name="numero"
+                placeholder="120"
+              />
+            </label>
+
+            <button class="primary-btn wide" type="submit">
+              Salvar cliente
+            </button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Clientes</h2>
+
+              <input
+                class="search"
+                id="client-search"
+                placeholder="Buscar por nome ou telefone"
+              />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Telefone</th>
+                    <th>Nome</th>
+                    <th>Bairro</th>
+                    <th>Endereco</th>
+                  </tr>
+                </thead>
+
+                <tbody id="clients-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TELA: CARDAPIO -->
+      <section class="view" id="view-cardapio">
+        <div class="workspace split">
+          <form class="panel form-grid" id="product-form">
+            <div class="panel-header wide">
+              <h2>Produto</h2>
+            </div>
+
+            <label>
+              Nome
+              <input
+                name="nome"
+                required
+                placeholder="Pizza Calabresa"
+              />
+            </label>
+
+            <label>
+              Categoria
+              <select name="categoria" id="categoria-produto">
+                <option>Pizza</option>
+                <option>Bebida</option>
+                <option>Borda</option>
+              </select>
+            </label>
+
+            
+
+    <div id="campos-bebida">
+
+  <label>
+   Preço da Borda/Bebida
+    <input
+      name="preco_base"
+      type="number"
+      min="0"
+      step="0.01"
+      value="0"
+      placeholder="15.00"
+    />
+  </label>
+
+</div>
+
+<div id="campos-pizza">
+
+  <label>
+    Preço Pequena
+    <input
+      name="preco_pequena"
+      type="number"
+      min="0"
+      step="0.01"
+      value="0"
+      placeholder="35.00"
+    />
+  </label>
+
+  <label>
+    Preço Média
+    <input
+      name="preco_media"
+      type="number"
+      min="0"
+      step="0.01"
+      value="0"
+      placeholder="45.00"
+    />
+  </label>
+
+  <label>
+    Preço Grande
+    <input
+      name="preco_grande"
+      type="number"
+      min="0"
+      step="0.01"
+      value="0"
+      placeholder="55.00"
+    />
+  </label>
+
+  <label>
+    Preço Família
+    <input
+      name="preco_familia"
+      type="number"
+      min="0"
+      step="0.01"
+      value="0"
+      placeholder="70.00"
+    />
+  </label>
+
+</div>
+
+            <label class="switch-row">
+              <input name="ativo" type="checkbox" checked />
+              Ativo no cardapio
+            </label>
+
+            <button class="primary-btn wide" type="submit">
+              Salvar produto
+            </button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Cardapio</h2>
+
+              <div class="segmented" id="category-filter">
+                <button class="active" data-filter="Todos" type="button">
+                  Todos
+                </button>
+
+                <button data-filter="Pizza" type="button">
+                  Pizzas
+                </button>
+
+                <button data-filter="Bebida" type="button">
+                  Bebidas
+                </button>
+
+                <button data-filter="Borda" type="button">
+                  Bordas
+                </button>
+              </div>
+            </div>
+
+            <div class="product-grid" id="products-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      
+      <!-- TELA: PEDIDOS -->
+<section class="view" id="view-pedidos">
+  <div class="workspace split">
+    <form class="panel form-grid" id="order-form">
+      <div class="panel-header wide">
+        <h2>Novo pedido</h2>
+      </div>
+
+      <label>
+        Cliente
+        <select name="id_cliente" required></select>
+      </label>
+
+      <label>
+        Atendente
+        <select name="id_funcionario" required></select>
+      </label>
+
+      <label>
+        Caixa
+        <select name="id_caixa" required></select>
+      </label>
+
+      <label>
+        Motoboy
+        <select name="id_motoboy"></select>
+      </label>
+
+      <label>
+        Pizza
+        <select name="id_produto_pizza">
+          <option value="">Nenhuma pizza</option>
+        </select>
+      </label>
+
+      <label>
+  Tamanho da Pizza
+  <select name="tamanho_pizza">
+    <option value="Pequena">Pequena</option>
+    <option value="Média">Média</option>
+    <option value="Grande" selected>Grande</option>
+    <option value="Família">Família</option>
+  </select>
+</label>
+
+      <label>
+        Quantidade de pizzas
+        <input
+          name="quantidade_pizza"
+          type="number"
+          min="0"
+          value="1"
+        />
+      </label>
+
+      <label>
+        Bebida
+        <select name="id_produto_bebida">
+          <option value="">Nenhuma bebida</option>
+        </select>
+      </label>
+
+      <label>
+  Borda Recheada
+  <select name="id_produto_borda">
+    <option value="">Sem borda</option>
+  </select>
+</label>
+
+      <label>
+        Quantidade de bebidas
+        <input
+          name="quantidade_bebida"
+          type="number"
+          min="0"
+          value="1"
+        />
+      </label>
+
+      <label>
+        Taxa entrega
+        <input
+          name="taxa_entrega"
+          type="number"
+          min="0"
+          step="0.01"
+          value="0"
+        />
+      </label>
+
+      <label>
+        Pagamento
+        <select name="forma_pagamento">
+          <option>Dinheiro</option>
+          <option>Cartao de credito</option>
+          <option>Cartao de debito</option>
+          <option>Pix</option>
+        </select>
+      </label>
+
+      <label class="wide">
+        Observacao
+        <input
+          name="observacao"
+          placeholder="Sem cebola, ponto da massa..."
+        />
+      </label>
+
+      <button class="primary-btn wide" type="submit">
+        Registrar pedido
+      </button>
+    </form>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Pedidos</h2>
+        <span id="orders-total-label">0 pedidos</span>
+      </div>
+
+      <div class="order-board" id="orders-list"></div>
+    </section>
+  </div>
+</section>
+
+      <!-- TELA: ESTOQUE -->
+      <section class="view" id="view-estoque">
+        <div class="workspace split">
+          <form class="panel form-grid" id="ingredient-form">
+            <div class="panel-header wide">
+              <h2>Ingrediente</h2>
+            </div>
+
+            <label>
+              Nome
+              <input
+                name="nome"
+                required
+                placeholder="Mussarela"
+              />
+            </label>
+
+            <label>
+              Unidade
+              <select name="unidade_medida">
+                <option>KG</option>
+                <option>LITRO</option>
+                <option>UN</option>
+              </select>
+            </label>
+
+            <label>
+              Quantidade
+              <input
+                name="quantidade_estoque"
+                required
+                type="number"
+                min="0"
+                step="0.001"
+              />
+            </label>
+
+            <button class="primary-btn wide" type="submit">
+              Salvar ingrediente
+            </button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Estoque</h2>
+              <span>Controle por ingrediente</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ingrediente</th>
+                    <th>Unidade</th>
+                    <th>Quantidade</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="ingredients-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TELA: EQUIPE -->
+      <section class="view" id="view-equipe">
+        <div class="workspace two-columns">
+          <form class="panel form-grid" id="employee-form">
+            <div class="panel-header wide">
+              <h2>Funcionario</h2>
+            </div>
+
+            <label>
+              Nome
+              <input name="nome" required />
+            </label>
+
+            <label>
+              Perfil
+              <select name="perfil_acesso">
+                <option>Atendente</option>
+                <option>Gerente</option>
+                <option>Administrador</option>
+              </select>
+            </label>
+
+            <label class="wide">
+              Senha hash
+              <input
+                name="senha_hash"
+                required
+                placeholder="$2y$..."
+              />
+            </label>
+
+            <button class="primary-btn wide" type="submit">
+              Salvar funcionario
+            </button>
+          </form>
+
+          <form class="panel form-grid" id="motoboy-form">
+            <div class="panel-header wide">
+              <h2>Motoboy</h2>
+            </div>
+
+            <label>
+              Nome
+              <input name="nome" required />
+            </label>
+
+            <label>
+              Placa
+              <input
+                name="placa_veiculo"
+                required
+                maxlength="10"
+              />
+            </label>
+
+            <label class="switch-row wide">
+              <input name="ativo" type="checkbox" checked />
+              Ativo para entregas
+            </label>
+
+            <button class="primary-btn wide" type="submit">
+              Salvar motoboy
+            </button>
+          </form>
+        </div>
+
+        <div class="workspace two-columns lower">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Funcionarios</h2>
+            </div>
+
+            <div id="employees-list" class="people-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Motoboys</h2>
+            </div>
+
+            <div id="motoboys-list" class="people-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TELA: CAIXA -->
+      <section class="view" id="view-caixa">
+        <div class="workspace split">
+          <form class="panel form-grid" id="cash-form">
+            <div class="panel-header wide">
+              <h2>Abrir caixa</h2>
+            </div>
+
+            <label>
+              Fundo inicial
+              <input
+                name="fundo_inicial"
+                required
+                type="number"
+                min="0"
+                step="0.01"
+                value="150"
+              />
+            </label>
+
+            <button class="primary-btn wide" type="submit">
+              Abrir novo caixa
+            </button>
+          </form>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Movimento</h2>
+
+              <button
+                id="close-cash-btn"
+                class="ghost-btn"
+                type="button"
+              >
+                Fechar caixa aberto
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Abertura</th>
+                    <th>Fechamento</th>
+                    <th>Fundo</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="cash-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- MENSAGEM TEMPORARIA -->
+    <div class="toast" id="toast"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="app.js"></script>
+  </body>
+</html>
